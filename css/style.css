@@ -1,0 +1,676 @@
+/* =========================================
+   CSS Variables
+   ========================================= */
+:root {
+  /* Background Colors */
+  --bg-dark: #00135e;
+  --bg-darker: #000d3a;
+
+  /* Text Colors */
+  --white: #ffffff;
+  --white-90: rgba(255, 255, 255, 0.9);
+  --white-70: rgba(255, 255, 255, 0.7);
+
+  /* Accent Colors */
+  --gold: #ffc107;
+  --orange: #ff9800;
+  --cyan: #4dd0e1;
+  --cyan-light: #7ee8f5;
+  --cyan-dark: #26c6da;
+
+  /* Typography */
+  --font-body: "Raleway", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Spacing */
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* =========================================
+   Reset & Base
+   ========================================= */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--white);
+  line-height: 1.5;
+  overflow-x: hidden;
+  min-height: 100vh;
+  position: relative;
+
+  /* Фонове зображення справа на все вікно (PNG fallback, WebP через .webp) */
+  background: url("../images/bg.png") right center / cover no-repeat;
+  background-attachment: fixed;
+}
+
+html.webp body {
+  background-image: url("../images/bg.webp");
+}
+
+/* Градієнт зліва, плавний перехід у фонове зображення справа */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    #00135e 0%,
+    #00135e 25%,
+    rgba(0, 19, 94, 0.8) 45%,
+    transparent 75%
+  );
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Лого в лівому верхньому куті (picture + img) */
+.logo-corner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  max-width: 180px;
+  max-height: 80px;
+  padding: var(--space-4);
+  pointer-events: none;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+.logo-corner img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* =========================================
+   Main Layout
+   ========================================= */
+.prelanding {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-8);
+}
+
+.hero {
+  max-width: 1400px;
+  margin: 0 auto;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+/* =========================================
+   Блок переваг (внизу, в ряд на десктопі)
+   ========================================= */
+.advantages {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  margin-top: auto;
+  padding-top: var(--space-8);
+  box-sizing: border-box;
+}
+
+.advantages-list {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4) var(--space-6);
+  list-style: none;
+}
+
+.advantage-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4) var(--space-6);
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50px;
+  min-width: 0;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.advantage-item:hover {
+  border-color: rgba(240, 109, 26, 0.5);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.advantage-text {
+  font-family: var(--font-body);
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  font-weight: 500;
+  color: var(--white-90);
+  text-align: center;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+/* =========================================
+   Left Content
+   ========================================= */
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: fadeSlideLeft 0.8s var(--ease-out);
+}
+
+/* Logo */
+.logo-wrapper {
+  margin-bottom: var(--space-10);
+}
+
+.game-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.3));
+}
+
+/* Bonus Label */
+.bonus-label {
+  font-size: clamp(1.25rem, 2.5vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  color: var(--white-90);
+  text-transform: uppercase;
+  margin-bottom: 21px;
+}
+
+/* Bonus Title */
+.bonus-title {
+  font-family: var(--font-body);
+  font-size: clamp(2.25rem, 4.5vw, 73px);
+  font-weight: 800;
+  color: var(--white);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  margin-bottom: var(--space-3);
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.bonus-title .asterisk {
+  color: var(--gold);
+  font-size: 0.5em;
+  position: absolute;
+  top: 0;
+  margin-left: 10px;
+}
+
+/* Bonus Value - 777FS */
+.bonus-value {
+  font-family: var(--font-body);
+  font-size: clamp(8rem, 20vw, 14rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  margin-bottom: var(--space-10);
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* =========================================
+   CTA Button - жовта з синім ободком
+   ========================================= */
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Розмір - більший */
+  min-height: 105px;
+  padding: var(--space-8) var(--space-14);
+  min-width: 480px;
+  margin-top: var(--space-8);
+
+  /* Типографіка */
+  font-family: var(--font-body);
+  font-size: 2rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #00135f;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+
+  /* Градієнт оранжевий → жовтий */
+  background: linear-gradient(
+    180deg,
+    #e55700 0%,
+    #f06d1a 25%,
+    #f78a33 50%,
+    #ffa94d 75%,
+    #ffcd00 100%
+  );
+
+  /* Обводка синя */
+  border: 7px solid;
+  border-color: #5cc8eb #3bbde6 #2196f3 #7dd4f0;
+  border-radius: 50px;
+
+  /* Тіні */
+  box-shadow: 0 6px 0 0 #b84300, 0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 30px rgba(255, 205, 0, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.5),
+    inset 0 -3px 6px rgba(184, 67, 0, 0.25);
+
+  /* Ефекти */
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: all 0.25s var(--ease-out);
+}
+
+/* Глянцева смуга */
+.cta-button::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 10%;
+  right: 10%;
+  height: 45%;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.4) 50%,
+    transparent 100%
+  );
+  border-radius: 50px;
+  pointer-events: none;
+}
+
+/* Блиск анімація */
+.cta-button::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.5) 50%,
+    transparent 100%
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.cta-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 0 0 #b84300, 0 16px 40px rgba(0, 0, 0, 0.35),
+    0 0 50px rgba(255, 205, 0, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.6),
+    inset 0 -3px 6px rgba(184, 67, 0, 0.25);
+}
+
+.cta-button:hover::after {
+  left: 100%;
+}
+
+.cta-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 0 #b84300, 0 6px 20px rgba(0, 0, 0, 0.4),
+    inset 0 3px 8px rgba(184, 67, 0, 0.3);
+}
+
+.cta-button:focus {
+  outline: none;
+}
+
+.cta-button:focus-visible {
+  outline: 3px solid #5cc8eb;
+  outline-offset: 4px;
+  box-shadow: 0 6px 0 0 #b84300, 0 10px 30px rgba(0, 0, 0, 0.4),
+    0 0 0 6px rgba(92, 200, 235, 0.5), 0 0 40px rgba(255, 205, 0, 0.4);
+}
+
+.cta-text {
+  position: relative;
+  z-index: 1;
+  letter-spacing: initial;
+  font-weight: 800;
+}
+
+.cta-footnote {
+  margin-top: var(--space-4);
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--white-70);
+  text-align: center;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+}
+
+.cta-footnote-asterisk {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.9em;
+  opacity: 0.85;
+}
+
+/* =========================================
+   Genie Visual - з градієнтною маскою справа
+   ========================================= */
+.hero-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: fadeSlideRight 0.8s var(--ease-out);
+  position: relative;
+}
+
+.genie-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.4));
+  animation: floatGenie 4s ease-in-out infinite;
+  position: relative;
+  z-index: 1;
+}
+
+/* =========================================
+   Animations
+   ========================================= */
+@keyframes fadeSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes floatGenie {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* =========================================
+   Max width 2000px — genie та bonus-value
+   ========================================= */
+@media (max-width: 2000px) {
+  .genie-image {
+    max-width: 500px;
+  }
+
+  .bonus-value {
+    font-size: 12rem;
+  }
+}
+
+/* =========================================
+   Responsive - Tablet
+   ========================================= */
+@media (max-width: 1024px) {
+  .hero-layout {
+    gap: var(--space-6);
+  }
+
+  .genie-image {
+    max-width: 500px;
+  }
+
+  .bonus-value {
+    font-size: 10rem;
+  }
+
+  .bonus-title {
+    font-size: 2.75rem;
+  }
+
+  .cta-button {
+    min-width: 420px;
+    min-height: 95px;
+    font-size: 1.75rem;
+  }
+}
+
+/* =========================================
+   Responsive - Mobile
+   ========================================= */
+@media (max-width: 768px) {
+  /* Лого залишається вгорі при скролі на мобі */
+  .logo-corner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 10;
+    max-width: 140px;
+    max-height: 56px;
+  }
+
+  /* На мобі: градієнт зверху, картинка знизу */
+  body {
+    background-position: center bottom;
+  }
+
+  body::before {
+    background: linear-gradient(
+      180deg,
+      #00135e 0%,
+      #00135e 25%,
+      rgba(0, 19, 94, 0.8) 45%,
+      transparent 75%
+    );
+  }
+
+  .prelanding {
+    padding: 0;
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-8);
+    align-items: flex-start;
+  }
+
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    padding: 0 var(--space-4);
+  }
+
+  .hero-content {
+    align-items: center;
+    text-align: center;
+    order: 1;
+  }
+
+  .hero-visual {
+    order: 2;
+  }
+
+  .logo-wrapper {
+    margin-bottom: var(--space-6);
+  }
+
+  .game-logo {
+    width: 140px;
+  }
+
+  .bonus-label {
+    font-size: 1rem;
+    letter-spacing: 0.15em;
+  }
+
+  .bonus-title {
+    font-size: 2rem;
+  }
+
+  .bonus-value {
+    font-size: 6rem;
+    margin-bottom: var(--space-8);
+  }
+
+  .cta-button {
+    width: 100%;
+    max-width: 440px;
+    min-width: auto;
+    min-height: 88px;
+    font-size: 1.5rem;
+    padding: var(--space-6) var(--space-10);
+  }
+
+  .genie-image {
+    max-width: 350px;
+  }
+
+  .advantages {
+    padding-top: var(--space-6);
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    box-sizing: border-box;
+  }
+
+  .advantages-list {
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-left: var(--space-4);
+    margin-right: var(--space-4);
+  }
+
+  .advantage-text {
+    font-size: 0.95rem;
+  }
+}
+
+/* =========================================
+   Small Mobile
+   ========================================= */
+@media (max-width: 480px) {
+  .prelanding {
+    padding: 0;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .hero-layout {
+    padding: 0;
+  }
+
+  .advantages {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    box-sizing: border-box;
+  }
+
+  .advantages-list {
+    margin-left: var(--space-4);
+    margin-right: var(--space-4);
+  }
+
+  .game-logo {
+    width: 150px;
+  }
+
+  .bonus-label {
+    font-size: 14px;
+  }
+
+  .bonus-title {
+    font-size: 33px;
+  }
+
+  .bonus-value {
+    font-size: 4.5rem;
+  }
+
+  .cta-button {
+    font-size: 1.25rem;
+    min-height: 78px;
+    border-width: 6px;
+    margin-top: var(--space-6);
+  }
+
+  .advantages-list {
+    gap: var(--space-2);
+  }
+
+  .advantage-text {
+    font-size: 0.85rem;
+  }
+
+  .genie-image {
+    max-width: 280px;
+  }
+}
+
+/* =========================================
+   Accessibility
+   ========================================= */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+}
